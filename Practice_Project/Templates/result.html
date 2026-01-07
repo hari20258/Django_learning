@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Current Result: {{result}}</h2>
+
+<hr>
+
+<h3>Calculation History</h3>
+<ul>
+    {% for calc in calculations %}
+    <li>
+        {{calc.num1}} + {{calc.num2}} = {{calc.result}}
+        {% if calc.image %}
+        <br>
+        <img src="{{calc.image.url}}" alt="Calculation Image" width="100">
+        {% endif %}
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}
